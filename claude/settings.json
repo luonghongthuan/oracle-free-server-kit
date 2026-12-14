@@ -6,7 +6,9 @@
       "Bash(*oci bv volume create*)",
       "Bash(*oci bv * update*)",
       "Bash(*incus delete*)",
+      "Bash(*incus rm *)",
       "Bash(*rm -rf /srv*)",
+      "Bash(*rm -fr /srv*)",
       "Bash(*tailscale funnel*)"
     ],
     "ask": [

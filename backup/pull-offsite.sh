@@ -7,6 +7,7 @@ DEST=${DEST:-$HOME/vps-backups}
 for h in "$@"; do
   mkdir -p "$DEST/$h"
   f=$(ssh "$h" 'ls -1t /srv/xbackup/files/*.age | head -1')
+  [[ $f =~ ^/srv/xbackup/files/[A-Za-z0-9._-]{1,80}\.age$ ]] || { echo "$h: unexpected file name, skipped" >&2; continue; }
   scp -q "$h:$f" "$DEST/$h/"
   echo "$h: $(basename "$f")"
 done
