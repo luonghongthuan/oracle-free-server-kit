@@ -19,7 +19,7 @@ done
 
 id=$(o budgets budget budget list -c "$T" --query "data[?\"display-name\"=='zero-spend-guard'].id | [0]" --raw-output)
 if [[ $id == ocid1.* ]]; then echo "budget zero-spend-guard: exists"; exit 0; fi
-if [ "${DRY_RUN:-0}" = 1 ]; then echo "would: create budget zero-spend-guard (1 USD, ACTUAL + FORECAST alerts to $EMAIL)"; exit 0; fi
+if [ "${DRY_RUN:-0}" = 1 ]; then echo "would: create budget zero-spend-guard (amount 1 in the billing currency, ACTUAL + FORECAST alerts to $EMAIL)"; exit 0; fi
 B=$(o budgets budget budget create -c "$T" --amount 1 --reset-period MONTHLY --target-type COMPARTMENT \
   --targets "[\"$T\"]" --display-name zero-spend-guard --query data.id --raw-output)
 for t in ACTUAL FORECAST; do
