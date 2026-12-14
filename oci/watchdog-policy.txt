@@ -1,0 +1,8 @@
+# 1. Identity > Dynamic groups > Create "vps-watchdog" with this matching rule (your instance OCID):
+#      ANY {instance.id = 'ocid1.instance.oc1..xxxx'}
+# 2. Identity > Policies > Create "vps-watchdog-readonly" in the root compartment with:
+Allow dynamic-group vps-watchdog to inspect all-resources in tenancy
+Allow dynamic-group vps-watchdog to read usage-report in tenancy
+Allow dynamic-group vps-watchdog to read usage-budgets in tenancy
+Allow dynamic-group vps-watchdog to read quota in tenancy
+Allow dynamic-group vps-watchdog to use ons-topics in tenancy

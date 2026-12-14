@@ -1,0 +1,7 @@
+[Unit]
+Description=Encrypt and push the nightly backup to the other VPS
+After=network-online.target tailscaled.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/xbackup-push

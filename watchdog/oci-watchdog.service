@@ -1,0 +1,9 @@
+[Unit]
+Description=Oracle Cloud cost watchdog
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/usr/bin/python3 /home/ubuntu/oci-watchdog/watchdog.py

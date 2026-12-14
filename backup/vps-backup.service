@@ -1,0 +1,6 @@
+[Unit]
+Description=Nightly VPS backup package
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/vps-backup.sh

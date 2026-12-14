@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(*oci compute instance launch*)",
+      "Bash(*oci compute instance terminate*)",
+      "Bash(*oci bv volume create*)",
+      "Bash(*oci bv * update*)",
+      "Bash(*incus delete*)",
+      "Bash(*rm -rf /srv*)",
+      "Bash(*tailscale funnel*)"
+    ],
+    "ask": [
+      "Bash(ssh * sudo *)",
+      "Bash(ssh * systemctl restart*)",
+      "Bash(ssh * reboot*)"
+    ]
+  }
+}

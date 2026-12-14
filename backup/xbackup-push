@@ -1,0 +1,18 @@
+#!/bin/bash
+# Encrypt the nightly backup with an age public key and drop it on the other VPS over Tailscale.
+# The private key never lives on either VPS. Settings in /etc/default/xbackup:
+#   PEER=100.x.y.z   AGE_RECIPIENT=age1...
+set -euo pipefail
+# shellcheck disable=SC1091
+. /etc/default/xbackup
+SRC=/var/backups/vps/vps-backup.tar.gz
+KEY=/root/.ssh/xbackup_ed25519
+LOG=/var/log/xbackup-push.log
+exec >>"$LOG" 2>&1
+echo "$(date '+%F %T') start"
+if [ ! -f "$SRC" ] || [ -n "$(find "$SRC" -mmin +1800)" ]; then echo "$(date '+%F %T') FAIL source missing or older than 30h: $SRC"; exit 1; fi
+out=/var/tmp/$(hostname)-$(date +%F).tar.gz.age
+trap 'rm -f "$out"' EXIT
+age -r "$AGE_RECIPIENT" -o "$out" "$SRC"
+printf 'put %s\n' "$out" | sftp -i "$KEY" -o BatchMode=yes -o ConnectTimeout=30 -b - "xbackup@$PEER" >/dev/null
+echo "$(date '+%F %T') end ok $(basename "$out") $(stat -c%s "$out") bytes -> $PEER"

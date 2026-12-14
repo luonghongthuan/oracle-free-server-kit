@@ -1,0 +1,2 @@
+zero vcnip quotas in tenancy
+zero vcn quota reserved-public-ip-count in tenancy

@@ -1,0 +1,11 @@
+{
+  "tenancy": "ocid1.tenancy.oc1..xxxx",
+  "availability_domain": "xxxx:AP-SINGAPORE-1-AD-1",
+  "ons_topic": "ocid1.onstopic.oc1.ap-singapore-1.xxxx",
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "a1_max_ocpu": 4,
+  "a1_max_gb": 24,
+  "a1_pool_ocpu_h": 1500,
+  "a1_pool_gb_h": 9000
+}

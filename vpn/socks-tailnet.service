@@ -1,0 +1,17 @@
+[Unit]
+Description=SOCKS5 proxy for the browser, tailnet only
+After=tailscaled.service network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/microsocks -i TAILNET_IP -p 1080
+DynamicUser=yes
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
