@@ -53,7 +53,7 @@ VPS_HOSTS="vps-a" bash ~/.claude/skills/vps-check/scripts/check.sh
 - `watchdog/watchdog.py` against a real PAYG tenancy with instance principal auth: cost 0, no issues.
 - `oci/apply-guards.sh` with `DRY_RUN=1` against a tenancy that already has the guards: all four found.
 - `server/bootstrap.sh`, `server/open-port.sh`, `vpn/wireguard/setup-wg.sh` (handshake, ping and internet through the tunnel),
-  `web/install-caddy.sh` + `caddy adapt` on the example, and the whole backup chain (`setup-sender.sh`, `setup-receiver.sh`,
+  `web/install-caddy.sh` + `caddy adapt` on the example, and the whole backup chain, with the receiver append-only (rm, chmod, rename and overwrite refused; new files accepted) (`setup-sender.sh`, `setup-receiver.sh`,
   `vps-backup`, `xbackup-push`, the sftp-only chroot, `restore-test.sh`) in two throwaway Ubuntu 24.04 containers on an A1 host.
 - Not run end to end: `vpn/exit-node.sh` (needs approval in the Tailscale admin console) and `hosting/incus-new-app.sh`.
 
