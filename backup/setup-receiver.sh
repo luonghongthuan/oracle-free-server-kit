@@ -1,6 +1,7 @@
 #!/bin/bash
 # Run on the VPS that RECEIVES backups. Creates an sftp-only user "xbackup", chrooted to /srv/xbackup,
-# that can only write into /files, and deletes copies older than 8 days.
+# that can only add new files to /files: files land read-only and remove, rename and chmod are refused,
+# so a stolen push key cannot delete or overwrite older copies. Copies older than 8 days are deleted by cron.
 #   sudo backup/setup-receiver.sh "ssh-ed25519 AAAA... root@sender"
 set -euo pipefail
 KEY=${1:?public key of the sender}
@@ -15,7 +16,7 @@ if ! grep -q '^Match User xbackup' /etc/ssh/sshd_config; then
 Match User xbackup
     AuthorizedKeysFile /etc/ssh/authorized_keys/xbackup
     ChrootDirectory /srv/xbackup
-    ForceCommand internal-sftp -d /files
+    ForceCommand internal-sftp -d /files -u 0222 -P remove,rename,posix-rename,setstat,fsetstat
     AllowTcpForwarding no
     X11Forwarding no
     PermitTTY no

@@ -4,6 +4,7 @@
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 PEER=${1:?peer ip} RCPT=${2:?age recipient}
+DEBIAN_FRONTEND=noninteractive apt-get install -yq age >/dev/null
 install -m 755 "$HERE/vps-backup.sh" /usr/local/bin/vps-backup.sh
 install -m 755 "$HERE/xbackup-push" /usr/local/bin/xbackup-push
 printf 'PEER=%s\nAGE_RECIPIENT=%s\n' "$PEER" "$RCPT" > /etc/default/xbackup

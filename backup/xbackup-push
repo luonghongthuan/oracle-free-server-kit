@@ -13,7 +13,7 @@ echo "$(date '+%F %T') start"
 if [ ! -f "$SRC" ] || [ -n "$(find "$SRC" -mmin +1800)" ]; then echo "$(date '+%F %T') FAIL source missing or older than 30h: $SRC"; exit 1; fi
 work=$(mktemp -d -p /var/tmp xbackup.XXXXXX)
 trap 'rm -rf "$work"' EXIT
-out=$work/$(hostname)-$(date +%F).tar.gz.age
+out=$work/$(hostname)-$(date +%F-%H%M%S).tar.gz.age
 age -r "$AGE_RECIPIENT" -o "$out" "$SRC"
 printf 'put %s\n' "$out" | sftp -i "$KEY" -o BatchMode=yes -o ConnectTimeout=30 -b - "xbackup@$PEER" >/dev/null
 echo "$(date '+%F %T') end ok $(basename "$out") $(stat -c%s "$out") bytes -> $PEER"

@@ -56,7 +56,8 @@ fi
 s=$(sudo sshd -T 2>/dev/null | grep -E '^(permitrootlogin|passwordauthentication) ' | sort | tr '\n' ' ')
 [ "$s" = "passwordauthentication no permitrootlogin no " ] && r OK sshd "$s" || r WARN sshd "$s"
 if systemctl is-active -q fail2ban; then
-  r OK fail2ban "active, $(sudo fail2ban-client status sshd 2>/dev/null | awk -F: '/Currently banned/{gsub(/[ \t]/,"",$2); print $2}') banned now"
+  n=$(sudo fail2ban-client status sshd 2>/dev/null | awk -F: '/Currently banned/{gsub(/[ \t]/,"",$2); print $2}')
+  [ -n "$n" ] && r OK fail2ban "active, $n banned now" || r WARN fail2ban "active, but the sshd jail could not be read"
 else r WARN fail2ban "not active"; fi
 if tailscale status --peers=false >/dev/null 2>&1; then r OK tailscale "up, $(tailscale ip -4)"; else r CRIT tailscale "down"; fi
 p=$(apt list --upgradable 2>/dev/null | grep -c upgradable); r INFO updates "$p pending"

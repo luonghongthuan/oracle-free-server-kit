@@ -182,6 +182,7 @@ def main():
         msg = f"[Oracle watchdog] {stamp} check failed: {str(e)[:300]}"
         print(msg)
         telegram(msg)
+        email("Oracle Cloud watchdog failed", msg)
         sys.exit(1)
 
     prev = json.load(open(STATE)) if os.path.exists(STATE) else {}
