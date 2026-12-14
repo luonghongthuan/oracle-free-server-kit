@@ -13,6 +13,8 @@ Companion repo for the 4-part series on luonghongthuan.com:
 | 3. Operating it with Claude Code | [EN](https://luonghongthuan.com/en/blog/oracle-free-server-03-claude-code-ops/) | [VI](https://luonghongthuan.com/vi/blog/oracle-free-server-03-claude-code-ops/) |
 | 4. VPN, web, hosting, backup | [EN](https://luonghongthuan.com/en/blog/oracle-free-server-04-vpn-web-hosting-backup/) | [VI](https://luonghongthuan.com/vi/blog/oracle-free-server-04-vpn-web-hosting-backup/) |
 
+Video walkthrough of the whole series: [English (17 min)](https://youtu.be/YtGepjTD_r4) · [Tiếng Việt (18 phút)](https://youtu.be/7VtDI550kP4)
+
 ## Layout
 
 | Path | What it does | Run where |
