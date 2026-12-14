@@ -1,5 +1,5 @@
 #!/bin/bash
-# Put the cost guards on a tenancy: three quota policies and a 1 USD monthly budget with two alerts.
+# Put the cost guards on a tenancy: three quota policies and a monthly budget of 1 (billing currency) with two alerts.
 # Run from your laptop with an admin OCI CLI profile. DRY_RUN=1 only prints what it would create.
 #   oci/apply-guards.sh <profile> <alert-email>
 set -euo pipefail

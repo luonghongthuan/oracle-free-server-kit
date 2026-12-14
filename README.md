@@ -19,7 +19,7 @@ Video walkthrough of the whole series: [English (17 min)](https://youtu.be/YtGep
 
 | Path | What it does | Run where |
 |---|---|---|
-| `oci/apply-guards.sh` | Quota policies (`oci/quotas/*.txt`) + a 1 USD budget with ACTUAL and FORECAST alerts. `DRY_RUN=1` prints only. | Laptop, admin OCI CLI profile |
+| `oci/apply-guards.sh` | Quota policies (`oci/quotas/*.txt`) + a monthly budget of 1 in the billing currency with ACTUAL and FORECAST alerts. `DRY_RUN=1` prints only. | Laptop, admin OCI CLI profile |
 | `oci/watchdog-policy.txt` | Dynamic group + read-only policy for the watchdog | OCI console |
 | `server/bootstrap.sh` | Updates, SSH hardening, BBR, fail2ban, auto updates with a 06:00 reboot, Tailscale | VPS, `sudo` |
 | `server/open-port.sh` | Opens a port above the image's final `REJECT` rule and saves it | VPS, `sudo` |
