@@ -21,7 +21,7 @@ Never turn a value that could not be read into "0" or "fine"; say it could not b
 ## How to judge it
 - Cost must be 0. Anything above 0: list the SKUs before doing anything else.
 - One instance per tenancy. A second one is CRIT even if it looks free.
-- `vps-backup` older than 30 h, or a failed last run, is CRIT. `xbackup-push` sends the newest file
-  whatever its age, so read both lines.
+- `vps-backup` older than 30 h, or a failed last run, is CRIT. `xbackup-push` refuses a source
+  older than 30 h, so a stale package also shows up there as a FAIL line; read both lines.
 - Port 22 reachable on a public IP is CRIT: the Security List rule came back.
 - Pending updates are INFO: unattended-upgrades installs them and reboots at 06:00.
